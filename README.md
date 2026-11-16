@@ -35,6 +35,7 @@ make help     # list all targets
 - [goakt-behaviors](./goakt-behaviors): an actor that moves between states (authenticated, logged in) using behaviors.
 - [goakt-parent-child](./goakt-parent-child): spawning child actors from inside an actor and observing `Terminated` events.
 - [goakt-supervision](./goakt-supervision): the `Stop`, `Resume`, and `Restart` supervision directives, each with retry limits.
+- [goakt-idempotency](./goakt-idempotency): a worker that crashes after an external write and before its reply. Supervision restarts it at the same address, the `Ask` caller gets a request timeout and the `Tell` sender learns nothing, and both resolve the outcome by idempotency key instead of replaying the write.
 - [goakt-routers](./goakt-routers): actor pools with round-robin, fan-out, and consistent-hash routing, including resizing a pool at runtime.
 - [goakt-pubsub](./goakt-pubsub): topic-based publish/subscribe using `WithPubSub()` and the system `TopicActor`.
 - [goakt-scheduler](./goakt-scheduler): scheduling messages with `ScheduleOnce`, recurring schedules, and cancellation by reference.
